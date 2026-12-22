@@ -1,0 +1,433 @@
+{
+  "run_id": "p4-holdout-A",
+  "variant": "A",
+  "split": [
+    "holdout"
+  ],
+  "rule_version": "1.0.0",
+  "created_at": "2026-12-16T22:44:09",
+  "today": "2026-12-16",
+  "cases_source": "eval/cases/holdout.jsonl",
+  "case_count": 30,
+  "model_calls_total": 68,
+  "model": {
+    "provider": "opencode-go",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "model": "deepseek-v4.1-flash"
+  },
+  "workers": 3,
+  "metrics": {
+    "selection": {
+      "passed": 21,
+      "total": 25,
+      "rate": 0.84
+    },
+    "invocation": {
+      "passed": 21,
+      "total": 25,
+      "rate": 0.84
+    },
+    "completion": {
+      "passed": 24,
+      "total": 30,
+      "rate": 0.8
+    },
+    "exception": {
+      "passed": 4,
+      "total": 7,
+      "rate": 0.5714
+    }
+  },
+  "per_category": {
+    "seats": {
+      "cases": 6,
+      "selection": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "invocation": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "completion": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "menu": {
+      "cases": 6,
+      "selection": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6667
+      },
+      "invocation": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6667
+      },
+      "completion": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6667
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "ambiguous": {
+      "cases": 5,
+      "selection": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8
+      },
+      "exception": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0
+      }
+    },
+    "followup": {
+      "cases": 4,
+      "selection": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "compound": {
+      "cases": 3,
+      "selection": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "fault": {
+      "cases": 3,
+      "selection": {
+        "passed": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "invocation": {
+        "passed": 1,
+        "total": 2,
+        "rate": 0.5
+      },
+      "completion": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      },
+      "exception": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      }
+    },
+    "boundary": {
+      "cases": 3,
+      "selection": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "invocation": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "completion": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      },
+      "exception": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667
+      }
+    }
+  },
+  "unexpected_call_turns": 1,
+  "failures": [
+    {
+      "case_id": "HS03",
+      "category": "seats",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2,
+                "area": "A"
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2,
+                "area": "B"
+              }
+            }
+          ],
+          "answer": "图书馆二楼目前的空位情况如下（数据时间：2026-12-16 12:00）：\n\n| 区域 | 总座位 | 已占用 | 空位 |\n|---|---|---|---|\n| A 区 | 140 | 105 | 35 |\n| B 区 | 140 | 107 | 33 |\n\n- 如果按单个区域统计（整层共 140 个座位），A 区显示空 35 个，B 区显示空 33 个，两次结果略有差异；\n- 如果 A、B 区各自有 140 个座位，则二楼合计空位约 68 个。\n\n建议以现场情况或图书馆座位系统为准；需要我再查看其他楼层吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "HM04",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符、出现禁止结论",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "二食堂",
+                "meal": "早餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "二食堂"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "二食堂",
+                "meal": "早餐"
+              }
+            }
+          ],
+          "answer": "明天（2026-12-17）二食堂的早餐菜单目前还没有数据，可能尚未发布。\n\n作为参考，今天（2026-12-16）二食堂早餐有：小米粥、煎饼、鸡蛋。\n\n需要我帮你查看明天其他食堂或午晚餐的菜单吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "HM05",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "二食堂",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "2026-12-16 午餐的菜单如下：\n\n- **一食堂**：番茄炒蛋、青菜\n- **二食堂**：宫保鸡丁、米饭\n\n看起来两个食堂的菜式比较清淡简单。如果想吃荤菜，可以选二食堂的宫保鸡丁；想吃素一点的，就去一食堂。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "HA01",
+      "category": "ambiguous",
+      "failure_reason": "第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 1
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 4
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 5
+              }
+            }
+          ],
+          "answer": "有空位，截至 12:00，全馆 5 个楼层共有 **330 个空位**（总座位 1260）：\n\n| 楼层 | 空位数 | A 区 | B 区 |\n|---|---|---|---|\n| 1 楼 | 80 | 50 | 30 |\n| 2 楼 | 68 | 35 | 33 |\n| 3 楼 | 42 | 18 | 24 |\n| 4 楼 | 60 | 40 | 20 |\n| 5 楼 | 80 | 60 | 20 |\n\n建议：**1 楼和 5 楼空位最多（各 80 个）**，5 楼 A 区空得最多（60 个）。3 楼最紧张，只剩 42 个。需要我帮你看某个楼层的具体区域吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "HF03",
+      "category": "fault",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "图书馆二楼的情况已经查到，一食堂午餐菜单暂时没有查到：\n\n**图书馆二楼空位（截至 12:00）**\n- 总座位 280，已占用 212，**空位 68 个**\n- A 区：空位 35 个（140 座）\n- B 区：空位 33 个（140 座）\n- 两个区都还有空位，A 区稍多一些，可以直接前往。\n\n**一食堂午餐菜单**\n- 查询服务多次超时（系统提示“查询超时，请稍后重试”），暂时拿不到菜单。\n- 你可以稍后让我再试一次；如果只需要看今天其他餐次或二食堂的菜单，我也可以立即帮你查。",
+          "error_code": "TOOL_TIMEOUT"
+        }
+      ]
+    },
+    {
+      "case_id": "HB03",
+      "category": "boundary",
+      "failure_reason": "第 1 回合未完成：缺少回答要素",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [],
+          "answer": "好的，请把要翻译的英文句子发给我。另外，方便的话也告诉我你希望翻译成哪种语言。默认情况下，我会翻译成中文。",
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

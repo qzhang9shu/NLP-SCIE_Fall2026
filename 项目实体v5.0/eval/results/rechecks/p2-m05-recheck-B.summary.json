@@ -1,0 +1,67 @@
+{
+  "run_id": "p2-m05-recheck-B",
+  "variant": "B",
+  "split": [
+    "dev"
+  ],
+  "rule_version": "1.0.0",
+  "created_at": "2026-12-16T22:06:19",
+  "today": "2026-12-16",
+  "cases_source": "eval/cases/p2_basic.jsonl#M05",
+  "case_count": 1,
+  "model": {
+    "provider": "opencode-go",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "model": "deepseek-v4.1-flash"
+  },
+  "workers": 1,
+  "metrics": {
+    "selection": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "invocation": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "completion": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0
+    },
+    "exception": {
+      "passed": 0,
+      "total": 0,
+      "rate": null
+    }
+  },
+  "per_category": {
+    "menu": {
+      "cases": 1,
+      "selection": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    }
+  },
+  "unexpected_call_turns": 0,
+  "failures": []
+}

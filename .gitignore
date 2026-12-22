@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Logs and runtime output
+logs/
+*.log
+*.jsonl
+# 评测用例是复现实验与测试所需的测试数据，保留在版本库中
+!**/eval/cases/*.jsonl
+.pytest_cache/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+build/
+
+# Archives and temporary files
+*.zip
+.probe.txt
+pelican-svg/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

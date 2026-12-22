@@ -1,0 +1,57 @@
+[
+  {
+    "floor": 1,
+    "total": 240,
+    "occupied": 160,
+    "available": 80,
+    "areas": [
+      {"area": "A", "total": 120, "occupied": 70, "available": 50},
+      {"area": "B", "total": 120, "occupied": 90, "available": 30}
+    ],
+    "as_of": "2026-12-16T12:00:00+08:00"
+  },
+  {
+    "floor": 2,
+    "total": 280,
+    "occupied": 212,
+    "available": 68,
+    "areas": [
+      {"area": "A", "total": 140, "occupied": 105, "available": 35},
+      {"area": "B", "total": 140, "occupied": 107, "available": 33}
+    ],
+    "as_of": "2026-12-16T12:00:00+08:00"
+  },
+  {
+    "floor": 3,
+    "total": 240,
+    "occupied": 198,
+    "available": 42,
+    "areas": [
+      {"area": "A", "total": 120, "occupied": 102, "available": 18},
+      {"area": "B", "total": 120, "occupied": 96, "available": 24}
+    ],
+    "as_of": "2026-12-16T12:00:00+08:00"
+  },
+  {
+    "floor": 4,
+    "total": 300,
+    "occupied": 240,
+    "available": 60,
+    "areas": [
+      {"area": "A", "total": 160, "occupied": 120, "available": 40},
+      {"area": "B", "total": 140, "occupied": 120, "available": 20}
+    ],
+    "as_of": "2026-12-16T12:00:00+08:00"
+  },
+  {
+    "floor": 5,
+    "total": 200,
+    "occupied": 120,
+    "available": 80,
+    "areas": [
+      {"area": "A", "total": 100, "occupied": 40, "available": 60},
+      {"area": "B", "total": 100, "occupied": 80, "available": 20}
+    ],
+    "as_of": "2026-12-16T12:00:00+08:00"
+  }
+]

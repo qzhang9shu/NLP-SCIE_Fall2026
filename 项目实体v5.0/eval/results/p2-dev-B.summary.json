@@ -1,0 +1,241 @@
+{
+  "run_id": "p2-dev-B",
+  "variant": "B",
+  "split": [
+    "dev"
+  ],
+  "rule_version": "1.0.0",
+  "created_at": "2026-12-16T22:03:31",
+  "today": "2026-12-16",
+  "cases_source": "eval/cases/p2_basic.jsonl",
+  "case_count": 30,
+  "model": {
+    "provider": "opencode-go",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "model": "deepseek-v4.1-flash"
+  },
+  "workers": 1,
+  "metrics": {
+    "selection": {
+      "passed": 23,
+      "total": 24,
+      "rate": 0.9583
+    },
+    "invocation": {
+      "passed": 23,
+      "total": 24,
+      "rate": 0.9583
+    },
+    "completion": {
+      "passed": 29,
+      "total": 30,
+      "rate": 0.9667
+    },
+    "exception": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1.0
+    }
+  },
+  "per_category": {
+    "seats": {
+      "cases": 6,
+      "selection": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "menu": {
+      "cases": 6,
+      "selection": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "invocation": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "completion": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "ambiguous": {
+      "cases": 5,
+      "selection": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 2,
+        "total": 2,
+        "rate": 1.0
+      }
+    },
+    "followup": {
+      "cases": 4,
+      "selection": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "compound": {
+      "cases": 3,
+      "selection": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "fault": {
+      "cases": 3,
+      "selection": {
+        "passed": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      }
+    },
+    "boundary": {
+      "cases": 3,
+      "selection": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "invocation": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "completion": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      }
+    }
+  },
+  "unexpected_call_turns": 0,
+  "failures": [
+    {
+      "case_id": "M05",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "canteen": "一食堂",
+                "date": "2026-12-16",
+                "meal": "早餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "canteen": "二食堂",
+                "date": "2026-12-16",
+                "meal": "早餐"
+              }
+            }
+          ],
+          "answer": "2026-12-16 早餐：\n\n- **一食堂**：豆浆、油条、包子\n- **二食堂**：小米粥、煎饼、鸡蛋\n\n以上为模拟数据。",
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}
