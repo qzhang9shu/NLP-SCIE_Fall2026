@@ -1,0 +1,8 @@
+# 运行只需要这一个
+Flask>=3.0,<4.0
+
+# 只在 tools/fetch_ecdict.py 抓离线词典时用到
+requests>=2.28
+
+# 只在跑测试时用到
+pytest>=8.0
