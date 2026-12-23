@@ -1,0 +1,205 @@
+{
+  "run_id": "p4-dev-B",
+  "variant": "B",
+  "split": [
+    "dev"
+  ],
+  "rule_version": "1.0.0",
+  "created_at": "2026-12-16T22:31:29",
+  "today": "2026-12-16",
+  "cases_source": "eval/cases/dev.jsonl",
+  "case_count": 70,
+  "model": {
+    "provider": "opencode-go",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "model": "deepseek-v4.1-flash"
+  },
+  "workers": 3,
+  "metrics": {
+    "selection": {
+      "passed": 57,
+      "total": 57,
+      "rate": 1.0
+    },
+    "invocation": {
+      "passed": 57,
+      "total": 57,
+      "rate": 1.0
+    },
+    "completion": {
+      "passed": 70,
+      "total": 70,
+      "rate": 1.0
+    },
+    "exception": {
+      "passed": 17,
+      "total": 17,
+      "rate": 1.0
+    }
+  },
+  "per_category": {
+    "seats": {
+      "cases": 14,
+      "selection": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "menu": {
+      "cases": 14,
+      "selection": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "ambiguous": {
+      "cases": 10,
+      "selection": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      }
+    },
+    "followup": {
+      "cases": 11,
+      "selection": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "compound": {
+      "cases": 7,
+      "selection": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "fault": {
+      "cases": 7,
+      "selection": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      }
+    },
+    "boundary": {
+      "cases": 7,
+      "selection": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "invocation": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "completion": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      }
+    }
+  },
+  "unexpected_call_turns": 0,
+  "failures": []
+}

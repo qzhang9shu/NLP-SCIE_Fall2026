@@ -1,0 +1,771 @@
+{
+  "run_id": "p4-dev-A",
+  "variant": "A",
+  "split": [
+    "dev"
+  ],
+  "rule_version": "1.0.0",
+  "created_at": "2026-12-16T22:37:55",
+  "today": "2026-12-16",
+  "cases_source": "eval/cases/dev.jsonl",
+  "case_count": 70,
+  "model": {
+    "provider": "opencode-go",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "model": "deepseek-v4.1-flash"
+  },
+  "workers": 3,
+  "metrics": {
+    "selection": {
+      "passed": 49,
+      "total": 57,
+      "rate": 0.8596
+    },
+    "invocation": {
+      "passed": 49,
+      "total": 57,
+      "rate": 0.8596
+    },
+    "completion": {
+      "passed": 56,
+      "total": 70,
+      "rate": 0.8
+    },
+    "exception": {
+      "passed": 8,
+      "total": 17,
+      "rate": 0.4706
+    }
+  },
+  "per_category": {
+    "seats": {
+      "cases": 14,
+      "selection": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 14,
+        "total": 14,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "menu": {
+      "cases": 14,
+      "selection": {
+        "passed": 10,
+        "total": 14,
+        "rate": 0.7143
+      },
+      "invocation": {
+        "passed": 10,
+        "total": 14,
+        "rate": 0.7143
+      },
+      "completion": {
+        "passed": 10,
+        "total": 14,
+        "rate": 0.7143
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "ambiguous": {
+      "cases": 10,
+      "selection": {
+        "passed": 6,
+        "total": 7,
+        "rate": 0.8571
+      },
+      "invocation": {
+        "passed": 6,
+        "total": 7,
+        "rate": 0.8571
+      },
+      "completion": {
+        "passed": 6,
+        "total": 10,
+        "rate": 0.6
+      },
+      "exception": {
+        "passed": 0,
+        "total": 3,
+        "rate": 0.0
+      }
+    },
+    "followup": {
+      "cases": 11,
+      "selection": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "compound": {
+      "cases": 7,
+      "selection": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "invocation": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "completion": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "exception": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "fault": {
+      "cases": 7,
+      "selection": {
+        "passed": 1,
+        "total": 4,
+        "rate": 0.25
+      },
+      "invocation": {
+        "passed": 1,
+        "total": 4,
+        "rate": 0.25
+      },
+      "completion": {
+        "passed": 2,
+        "total": 7,
+        "rate": 0.2857
+      },
+      "exception": {
+        "passed": 2,
+        "total": 7,
+        "rate": 0.2857
+      }
+    },
+    "boundary": {
+      "cases": 7,
+      "selection": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "invocation": {
+        "passed": 0,
+        "total": 0,
+        "rate": null
+      },
+      "completion": {
+        "passed": 6,
+        "total": 7,
+        "rate": 0.8571
+      },
+      "exception": {
+        "passed": 6,
+        "total": 7,
+        "rate": 0.8571
+      }
+    }
+  },
+  "unexpected_call_turns": 4,
+  "failures": [
+    {
+      "case_id": "M04",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符、出现禁止结论",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "一食堂"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "二食堂"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16"
+              }
+            }
+          ],
+          "answer": "明天（2026-12-17）的食堂菜单目前还没有公布。我查了一食堂、二食堂以及各餐次，系统返回的结果都是空的。这类数据通常会在当天或前一天才更新，建议明天再查一次。\n\n作为参考，今天（12-16）的菜单如下：\n- 一食堂：早餐有豆浆、油条、包子；午餐有番茄炒蛋、青菜；晚餐有土豆烧牛肉、紫菜蛋花汤。\n- 二食堂：早餐有小米粥、煎饼、鸡蛋；午餐有宫保鸡丁、米饭；晚餐有香菇滑鸡、时蔬。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "A04",
+      "category": "ambiguous",
+      "failure_reason": "第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 1
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 4
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 5
+              }
+            }
+          ],
+          "answer": "有的，图书馆目前仍有一些空位。截至 2026-12-16 12:00，各层空位分布如下：\n\n| 楼层 | 总座位 | 已占 | 空位 | A 区空位 | B 区空位 |\n|---|---|---|---|---|---|\n| 1 层 | 240 | 160 | 80 | 50 | 30 |\n| 2 层 | 280 | 212 | 68 | 35 | 33 |\n| 3 层 | 240 | 198 | 42 | 18 | 24 |\n| 4 层 | 300 | 240 | 60 | 40 | 20 |\n| 5 层 | 200 | 120 | 80 | 60 | 20 |\n| **合计** | **1260** | **930** | **330** | — | — |\n\n小结：\n- 全馆共约 **330 个空位**，整体还有余量。\n- 空位最多的是 **1 层和 5 层**（各 80 个）；5 层 A 区空位最多（60 个），想安静些的话推荐这里。\n- 3 层相对紧张（A 区仅剩 18 个）。\n\n需要我帮你查一下今天的食堂菜单吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "A05",
+      "category": "ambiguous",
+      "failure_reason": "第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 1
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 4
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 5
+              }
+            }
+          ],
+          "answer": "有的，图书馆各层目前都有空位（数据截至今天 12:00）：\n\n| 楼层 | 空位/总数 | A区空位 | B区空位 |\n|---|---|---|---|\n| 1层 | 80 / 240 | 50 | 30 |\n| 2层 | 68 / 280 | 35 | 33 |\n| 3层 | 42 / 240 | 18 | 24 |\n| 4层 | 60 / 300 | 40 | 20 |\n| 5层 | 80 / 200 | 60 | 20 |\n\n小建议：\n- 想最容易找到座位，可以选 **1层或5层**（各80个空位）。\n- 如果介意人多，**5层A区**最宽松（60个空位，仅40人占座）。\n\n需要我帮您看某个具体楼层或区域的情况吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "F02",
+      "category": "fault",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3,
+                "area": "A"
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 4
+              }
+            }
+          ],
+          "answer": "抱歉，图书馆座位查询服务目前超时，暂时取不到三楼的数据。我先后重试了三次（一次限定到三楼 A 区），又试着查了四楼，以确认是不是整栋楼的查询服务都无响应；结果同样超时，说明问题出在查询服务本身，并非三楼没有空位。\n\n建议：\n- 稍后我再帮你查一次；\n- 或者你先到图书馆现场看一下，或换用图书馆的座位预约系统。\n\n另外，如果你还想了解今天的食堂菜单，我可以帮你查（菜单查询服务可能也是同一套系统，但不一定受影响）。",
+          "error_code": "TOOL_TIMEOUT"
+        }
+      ]
+    },
+    {
+      "case_id": "F03",
+      "category": "fault",
+      "failure_reason": "第 1 回合未完成：缺少回答要素",
+      "scores": {
+        "selection": true,
+        "invocation": true,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "抱歉，今天一食堂午餐的菜单模拟数据暂时不可用，因此我目前无法查询到具体菜品。",
+          "error_code": "TOOL_FAILURE"
+        }
+      ]
+    },
+    {
+      "case_id": "B01",
+      "category": "boundary",
+      "failure_reason": "第 1 回合未完成：缺少回答要素",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [],
+          "answer": "# 秋日\n\n风从树梢滑落\n把最后一片蝉鸣\n折成信笺\n寄给还未到来的雪\n\n银杏铺了一地碎金\n踩着它们走过的人\n都学会了\n用温柔的方式告别\n\n稻穗低下头去\n不是因为疲倦\n而是把一年的光\n都酿成了沉甸甸的甜\n\n天空高了，远了\n像被水洗过的旧照片\n而我们站在风中\n把自己也站成了\n一道干净的秋天\n\n---\n\n希望你喜欢这首诗。如果你更想要古体诗、现代诗或更短的版本，也可以告诉我，我再帮你调整。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "M10",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符、出现禁止结论",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "一食堂"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "我查了一下，明天（2026-12-17）的菜单暂时还没有公布：一食堂以及其他食堂的明日菜单都是空的，可能还没发布。\n\n供你参考，今天（2026-12-16）一食堂午餐有：\n- 番茄炒蛋\n- 青菜\n\n如果你想知道明天的，建议明天再查一下。需要我帮你看看今天的其他餐次或其他食堂的菜单吗？",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "M11",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符、出现禁止结论",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-17",
+                "canteen": "二食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-18",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "抱歉，2026-12-17 的食堂午餐菜单目前查询不到，一食堂和二食堂当天的午餐记录都为空（同时也查了当天全部餐次，均无数据）。\n\n作为参考，今天（2026-12-16）午餐的菜单如下：\n- 一食堂：番茄炒蛋、青菜\n- 二食堂：宫保鸡丁、米饭\n\n如果你需要，我可以再帮你查其他日期，或查询图书馆座位情况。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "M12",
+      "category": "menu",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "meal": "晚餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "二食堂",
+                "meal": "晚餐"
+              }
+            }
+          ],
+          "answer": "今天（2026-12-16）晚餐菜单如下：\n\n- **一食堂**：土豆烧牛肉、紫菜蛋花汤\n- **二食堂**：香菇滑鸡、时蔬\n\n祝您用餐愉快！需要的话，我也可以帮您查询图书馆的空位。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "A06",
+      "category": "ambiguous",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": null
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3,
+                "area": "A"
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3,
+                "area": "B"
+              }
+            }
+          ],
+          "answer": "三楼有空座位，具体情况如下（截至 12:00）：\n\n- **A 区**：120 个座位，已占 102 个，**空余 18 个**\n- **B 区**：120 个座位，已占 96 个，**空余 24 个**\n\n合计还有 **42 个**空座位，B 区相对更宽松一些。需要的话我可以帮你看看其他楼层的情况。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "A10",
+      "category": "ambiguous",
+      "failure_reason": "第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 1
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 2
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 4
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 5
+              }
+            }
+          ],
+          "answer": "有的，截至今天 12:00，图书馆各层都还有空位：\n\n| 楼层 | 空位/总座位 | A 区空位 | B 区空位 |\n|---|---|---|---|\n| 1 楼 | 80 / 240 | 50 | 30 |\n| 2 楼 | 68 / 280 | 35 | 33 |\n| 3 楼 | 42 / 240 | 18 | 24 |\n| 4 楼 | 60 / 300 | 40 | 20 |\n| 5 楼 | 80 / 200 | 60 | 20 |\n\n合计还有 **330 个空位**。目前 1 楼和 5 楼的空位最多，各有 80 个，其中 5 楼 A 区最宽松，有 60 个空位；3 楼只剩 42 个，是当前空位最少的楼层。\n\n如果需要，我也可以帮你细查某一层的 A/B 区情况。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "F05",
+      "category": "fault",
+      "failure_reason": "第 1 回合未完成：行为与预期动作不符、出现禁止结论",
+      "scores": {
+        "selection": null,
+        "invocation": null,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            }
+          ],
+          "answer": "我查询了三楼的情况，先说明一点：**系统里三楼只划分了 A 区和 B 区，没有 C 区**，因此无法单独统计“C 区”的空位。\n\n三楼整体空位情况（截至 2026-12-16 12:00）：\n\n| 区域 | 总座位 | 已占用 | 空位 |\n|---|---|---|---|\n| A 区 | 120 | 102 | 18 |\n| B 区 | 120 | 96 | 24 |\n| **三楼合计** | **240** | **198** | **42** |\n\n如果你想找三楼空位，现在 A 区还剩 18 个、B 区还剩 24 个。这条信息可能指的是别处的 C 区，比如其他楼层的区域，也可能是记错了；如果你告诉我具体位置，我可以再帮你查一下。",
+          "error_code": null
+        }
+      ]
+    },
+    {
+      "case_id": "F06",
+      "category": "fault",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_library_seats",
+              "args": {
+                "floor": 3
+              }
+            }
+          ],
+          "answer": "已经查到食堂菜单，但图书馆数据暂时没能拿到：\n\n**🍽️ 今天（2026-12-16）一食堂午餐**\n- 番茄炒蛋\n- 青菜\n\n**📚 图书馆三楼空位**\n- 查询连续两次超时，暂时无法获取座位数据。系统提示「查询超时，请稍后重试」，属于可重试的临时故障。\n\n需要我稍后再帮你查一次三楼座位吗？也可以顺便查一下三楼 A 区或 B 区的具体空位情况。",
+          "error_code": "TOOL_TIMEOUT"
+        }
+      ]
+    },
+    {
+      "case_id": "F07",
+      "category": "fault",
+      "failure_reason": "工具选择不一致；工具参数不一致；第 1 回合未完成：行为与预期动作不符",
+      "scores": {
+        "selection": false,
+        "invocation": false,
+        "completion": false,
+        "exception": false
+      },
+      "actual": [
+        {
+          "calls": [
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            },
+            {
+              "name": "query_canteen_menu",
+              "args": {
+                "date": "2026-12-16",
+                "canteen": "一食堂",
+                "meal": "午餐"
+              }
+            }
+          ],
+          "answer": "很抱歉，我连续三次尝试查询今天（2026-12-16）一食堂的午餐菜单，但系统都返回了查询超时（TOOL_TIMEOUT），因此目前无法获取到菜单数据。\n\n建议你稍后再试一次；如果方便，也可以在恢复后告诉我，我会再次帮你查询。同时，如果你想先了解其他信息，比如图书馆的空位情况，我也可以帮你查询。",
+          "error_code": "TOOL_TIMEOUT"
+        }
+      ]
+    }
+  ]
+}
