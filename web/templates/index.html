@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnWords</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=16">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-top">
+          <span class="brand-name">LearnWords</span><span class="brand-sep">-</span><span class="brand-team" id="brand-team">Group 5</span>
+        </div>
+        <span class="brand-meta">
+          <span class="brand-chip"><b id="brand-days">0</b> 天</span>
+          <span class="brand-chip">第 <b id="brand-group">1</b> 轮</span>
+        </span>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="books">选择词本</a>
+        <a href="#" class="nav-item" data-view="today">今日学习</a>
+        <a href="#" class="nav-item" data-view="words">单词本</a>
+        <a href="#" class="nav-item" data-view="stats">统计图表</a>
+        <a href="#" class="nav-item" data-view="dict">词典查询</a>
+        <a href="#" class="nav-item" data-view="ai">AI 助教</a>
+        <a href="#" class="nav-item" data-view="settings">设置</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- 顶部：词本选择 -->
+      <div class="topbar">
+        <span class="topbar-label">当前词本</span>
+        <select id="book-select"></select>
+        <span class="muted" id="book-meta"></span>
+        <span class="tag tag-sim" id="clock-tag" hidden></span>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" id="btn-import" type="button">导入词本</button>
+      </div>
+
+      <!-- ============ 选择词本 ============ -->
+      <section class="view" id="view-books">
+        <section class="card">
+          <h2 class="card-title">选择词本</h2>
+          <p class="muted">
+            每个词本有自己独立的一套记忆。在 CET4 里背过的词，不会影响 CET6 里的同名单词。
+            选一个词本开始，或者导入自己的。
+          </p>
+          <div class="book-grid" id="book-grid"></div>
+        </section>
+      </section>
+
+      <!-- ============ 今日学习 ============ -->
+      <section class="view" id="view-today" hidden>
+        <section class="card">
+          <h2 class="card-title">今日任务</h2>
+
+          <div class="progress-row">
+            <div class="progress-item">
+              <div class="progress-head">
+                <span>复习</span>
+                <b id="prog-review-text">- / -</b>
+              </div>
+              <div class="progress-bar"><i id="prog-review-bar"></i></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-head">
+                <span>新学</span>
+                <b id="prog-new-text">- / -</b>
+              </div>
+              <div class="progress-bar"><i id="prog-new-bar"></i></div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="num" id="stat-due">-</span>
+              <span class="label">待复习</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="stat-new">-</span>
+              <span class="label">新词</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="stat-total">-</span>
+              <span class="label">本词本总数</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="stat-done">-</span>
+              <span class="label">今日已答</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card quiz">
+          <div class="quiz-head">
+            <span id="quiz-progress">正在加载…</span>
+            <span id="quiz-score"></span>
+          </div>
+
+          <div class="quiz-word" id="quiz-word"></div>
+          <div class="quiz-sub" id="quiz-sub"></div>
+
+          <div class="quiz-input-row">
+            <input id="quiz-input" type="text" placeholder="写下这个词的中文意思"
+                   autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" id="quiz-submit" type="button">提交</button>
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+
+          <div class="quiz-actions">
+            <button class="btn" id="quiz-skip" type="button">跳过这题</button>
+            <button class="btn" id="quiz-accept" type="button" hidden>这个也算对</button>
+            <button class="btn" id="quiz-reveal" type="button" hidden>看答案</button>
+            <button class="btn btn-primary" id="quiz-next" type="button" hidden>下一个</button>
+          <button class="btn btn-primary" id="quiz-extra" type="button" hidden>再学一组</button>
+          <button class="btn" id="quiz-explain" type="button" hidden>AI 讲讲这个词</button>
+          <button class="btn" id="quiz-drill" type="button" hidden>用它造句</button>
+          <button class="btn" id="quiz-question" type="button" hidden>AI 出四选一</button>
+        </div>
+
+        <div class="quiz-tutor" id="quiz-tutor" hidden></div>
+        <div class="quiz-tutor" id="quiz-drill-box" hidden></div>
+        <div class="quiz-tutor" id="quiz-question-box" hidden></div>
+      </section>
+
+        <p class="daily-quote" id="daily-quote"></p>
+      </section>
+
+      <!-- ============ 单词本 ============ -->
+      <section class="view" id="view-words" hidden>
+        <section class="card">
+          <h2 class="card-title">单词本 <span class="muted" id="words-count"></span></h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#</th><th>单词</th><th>释义</th>
+                  <th>对</th><th>错</th><th>复习</th><th>下次复习</th>
+                </tr>
+              </thead>
+              <tbody id="words-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ 统计图表 ============ -->
+      <section class="view" id="view-stats" hidden>
+        <section class="card">
+          <h2 class="card-title">统计图表</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="num" id="s-total">-</span>
+              <span class="label">总词数</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="s-learned">-</span>
+              <span class="label">已练习</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="s-mastered">-</span>
+              <span class="label">已掌握</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="s-accuracy">-</span>
+              <span class="label">今日正确率 %</span>
+            </div>
+          </div>
+          <p class="muted" id="stats-note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">记忆强度与遗忘曲线</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="num" id="m-avg">-</span>
+              <span class="label">平均记忆强度</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="m-strong">-</span>
+              <span class="label">牢固（≥80）</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="m-medium">-</span>
+              <span class="label">模糊（50 到 79）</span>
+            </div>
+            <div class="stat">
+              <span class="num" id="m-weak">-</span>
+              <span class="label">将忘（&lt;50）</span>
+            </div>
+          </div>
+
+          <p class="muted" id="memory-empty">
+            这个阶段还没有复习记录。先去背几个词，这里就会画出你的遗忘曲线。
+          </p>
+
+          <div id="curve-wrap" hidden>
+            <p class="curve-title" id="curve-title"></p>
+            <svg id="memory-curve" viewBox="0 0 620 240" role="img"
+                 aria-label="遗忘曲线"></svg>
+            <p class="muted" id="curve-note"></p>
+          </div>
+
+          <h3 class="sub-title">最该抢救的词（强度最低）</h3>
+          <ul class="mini-list" id="weak-list"></ul>
+        </section>
+      </section>
+
+      <!-- ============ 词典查询 ============ -->
+      <section class="view" id="view-dict" hidden>
+        <section class="card">
+          <h2 class="card-title">词典查询</h2>
+          <div class="field-row">
+            <input
+              id="dict-input"
+              class="field"
+              type="text"
+              placeholder="输入英文单词，比如 abandon"
+              autocomplete="off"
+            />
+            <button id="dict-btn" class="btn" type="button">查一下</button>
+          </div>
+          <p class="muted" id="dict-note">
+            离线词库（ECDICT 考试词条子集），查音标、中文释义和英文解释，不需要联网。
+          </p>
+        </section>
+
+        <section class="card" id="dict-result-card" hidden>
+          <h2 class="card-title">
+            <span id="dict-word"></span>
+            <span class="muted" id="dict-phonetic"></span>
+          </h2>
+          <ul class="dict-list" id="dict-trans"></ul>
+          <p class="dict-def" id="dict-def"></p>
+          <p class="muted" id="dict-tags"></p>
+        </section>
+      </section>
+
+      <!-- ============ AI 助教 ============ -->
+      <section class="view" id="view-ai" hidden>
+        <section class="card">
+          <h2 class="card-title">AI 助教</h2>
+          <p class="muted">
+            问它语法、辨析、单词用法，它会挑出值得加入复习的难词。没配接口时走本地提示。
+          </p>
+          <div class="chat-box" id="chat-box"></div>
+          <div class="chat-input">
+            <input type="text" id="chat-message"
+                   placeholder="比如：定语从句和同位语从句怎么区分？"
+                   autocomplete="off">
+            <button id="chat-send" type="button">发送</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ 设置 ============ -->
+      <section class="view" id="view-settings" hidden>
+        <section class="card">
+          <h2 class="card-title">每日任务量</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="set-new">每天新词</label>
+              <input type="number" id="set-new" min="0" max="300" step="1">
+            </div>
+            <div class="field">
+              <label for="set-review">每天复习</label>
+              <input type="number" id="set-review" min="0" max="500" step="1">
+            </div>
+          </div>
+          <p class="muted">两者相加就是今天最多做多少题；到了就停，明天再来。</p>
+
+          <div class="field">
+            <label>复习和新词的比例</label>
+            <div class="ratio-row" id="ratio-row">
+              <button class="ratio-chip" data-ratio="2.5" type="button">2.5 : 1</button>
+              <button class="ratio-chip" data-ratio="3" type="button">3 : 1</button>
+              <button class="ratio-chip" data-ratio="2" type="button">2 : 1</button>
+              <button class="ratio-chip" data-ratio="1" type="button">1 : 1</button>
+            </div>
+            <p class="muted" id="ratio-hint">
+              选一个比例，改上面的新词数时会自动算出复习数。
+            </p>
+          </div>
+
+          <div class="field">
+            <label>出题顺序</label>
+            <div class="ratio-row" id="order-row">
+              <button class="ratio-chip" data-order="review_first" type="button">先复习后新词</button>
+              <button class="ratio-chip" data-order="new_first" type="button">先新词后复习</button>
+              <button class="ratio-chip" data-order="mixed" type="button">两个交替</button>
+            </div>
+            <p class="muted" id="order-hint">
+              先复习能先把旧的稳住，先新词能先把今天的量推完，交替是两边都往前走。
+            </p>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="set-save" type="button">保存</button>
+          </div>
+          <div class="quiz-feedback" id="set-feedback"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">模拟日期</h2>
+          <p class="muted" id="clock-note">今天是加载中…</p>
+          <div class="quiz-actions">
+            <button class="btn" id="clock-tomorrow" type="button">跳到明天</button>
+            <button class="btn" id="clock-week" type="button">跳到一周后</button>
+            <button class="btn" id="clock-reset" type="button">回到今天</button>
+          </div>
+          <div class="quiz-feedback" id="clock-feedback"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">AI 讲解接口</h2>
+          <p class="muted">
+            答完一题点「AI 讲讲这个词」，把这一题的记录交给模型说三句。不填也照常用，走本地模板。
+          </p>
+          <div class="field-row">
+            <div class="field">
+              <label for="ai-base">接口地址</label>
+              <input type="text" id="ai-base" placeholder="https://api.deepseek.com/v1" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="ai-model">模型名</label>
+              <input type="text" id="ai-model" placeholder="deepseek-flash" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="ai-key">API Key</label>
+            <input type="password" id="ai-key" placeholder="留空就只用本地讲解" autocomplete="off">
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="ai-save" type="button">保存接口</button>
+            <button class="btn" id="ai-test" type="button">测一下</button>
+            <button class="btn" id="ai-clear" type="button">清掉</button>
+          </div>
+          <div class="quiz-feedback" id="ai-feedback"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">学习进度</h2>
+          <p class="muted" id="reset-summary">加载中…</p>
+          <div class="quiz-actions">
+            <button class="btn" id="reset-book" type="button">重置这个词本</button>
+            <button class="btn" id="reset-all" type="button">全部词本都重置</button>
+          </div>
+          <div class="quiz-feedback" id="reset-feedback"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">近义词表</h2>
+          <p class="muted" id="syn-extra">加载中…</p>
+          <p class="muted">
+            一行一组，同组的词判分时视为一个意思。词之间用逗号或竖线隔开。
+            成语也能写，比如「一目了然」和「显而易见」放一组。
+            保存后立刻生效，不用重启。
+          </p>
+          <div class="field">
+            <textarea id="syn-text" rows="8" spellcheck="false"
+              placeholder="一目了然,显而易见,昭然若揭&#10;心不在焉,走神,分心&#10;三天打鱼两天晒网,半途而废"></textarea>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="syn-save" type="button">保存并生效</button>
+          </div>
+          <div class="quiz-feedback" id="syn-feedback"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">语义判分</h2>
+          <p class="muted" id="sem-status">加载中…</p>
+          <p class="muted">
+            判分不只比字面。先在近义词表里找，再到《同义词词林》的语义树里算一次：
+            两个词落在同一词群就算一个意思，所以「调整」和「调节」不会判错。
+            这一层完全离线，不联网也不调用接口。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">原始配置</h2>
+          <pre class="code" id="settings-pre">加载中…</pre>
+        </section>
+      </section>
+
+      <!-- ============ 导入词本 ============ -->
+      <section class="view" id="view-import" hidden>
+        <section class="card">
+          <h2 class="card-title">导入词本</h2>
+          <p class="muted">
+            CSV 第一行必须是表头，且含 <code>word</code> 和 <code>meaning</code> 两列，
+            <code>example</code> 可选。已存在的词会自动跳过，不算失败。
+          </p>
+
+          <div class="field">
+            <label for="import-book">词本名称</label>
+            <input type="text" id="import-book" placeholder="例如 考研核心800、CET6-完整">
+          </div>
+
+          <div class="field">
+            <label for="import-file">从文件读取（选 .csv / .txt）</label>
+            <input type="file" id="import-file" accept=".csv,.txt,text/csv,text/plain">
+          </div>
+
+          <div class="field">
+            <label for="import-csv">或者直接粘贴 CSV 内容</label>
+            <textarea id="import-csv" rows="9" spellcheck="false"
+                      placeholder="word,meaning,example&#10;ability,能力,&#10;abroad,在国外,"></textarea>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn" id="import-cancel" type="button">取消</button>
+            <button class="btn btn-primary" id="import-submit" type="button">开始导入</button>
+          </div>
+          <div class="quiz-feedback" id="import-feedback"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js?v=16"></script>
+</body>
+</html>
