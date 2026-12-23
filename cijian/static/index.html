@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>词间 · 考研词汇学习</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23274134'/%3E%3Cpath d='M12 18q11-3 20 5 9-8 20-5v27q-10-2-20 4-10-6-20-4zM32 23v26' fill='none' stroke='%23faf7ea' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css?v=daily-five-1">
+  <script src="/static/icons.js?v=daily-five-1" defer></script>
+  <script src="/static/model.js?v=daily-five-1" defer></script>
+  <script src="/static/assessments.js?v=daily-five-1" defer></script>
+  <script src="/static/lookup.js?v=daily-five-1" defer></script>
+  <link rel="stylesheet" href="/translation-assets/window.css?v=translation-history-1">
+  <script src="/translation-assets/practice.js?v=ai-quiz-2" defer></script>
+  <script src="/translation-assets/window.js?v=daily-review-1" defer></script>
+  <script src="/static/app.js?v=daily-five-1" defer></script>
+  <script src="/static/assistant.js?v=daily-five-1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至主要内容</a>
+  <header class="topbar">
+    <div class="topinner">
+      <a class="brand" href="#/" aria-label="词间首页"><span class="brand-mark" data-icon="brand"></span><b>词间</b><span class="brand-en" lang="en">LEXI</span></a>
+      <div class="header-practice"><a href="#/translate">翻译精练</a>
+      <button class="ai-launch" type="button" id="ai-launch" aria-haspopup="dialog" aria-controls="assistant"><span data-icon="spark"></span>AI 助教</button></div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1" aria-busy="true"><section class="loading" role="status">正在打开词间…</section></main>
+  <footer class="nav-wrap"><nav class="bottomnav" aria-label="主导航">
+    <a href="#/" data-nav="home"><span data-icon="home"></span><span>首页</span></a>
+    <a href="#/books" data-nav="books"><span data-icon="library"></span><span>词书</span></a>
+    <a href="#/me" data-nav="me"><span data-icon="user"></span><span>我的</span></a>
+  </nav></footer>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="modal" class="modal"></dialog>
+  <dialog id="quick-lookup" class="quick-lookup" aria-labelledby="quick-lookup-title"></dialog>
+  <dialog id="lookup-card" class="modal lookup-card" aria-label="单词卡片"></dialog>
+  <dialog id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="drawer-head"><div class="row"><span class="assistant-icon" data-icon="spark"></span><h2 id="assistant-heading">AI 助教</h2></div><button type="button" class="iconbtn" data-chat="close" aria-label="关闭 AI 问答"><span data-icon="close"></span></button></div>
+    <div class="chat-context"><button class="textbutton" type="button" id="chat-context" aria-label="选择会话词条" aria-controls="chat-picker" aria-expanded="false"></button><label class="sr-only" for="chat-mode">回答方式</label><select id="chat-mode"><option value="words">自动按词</option><option value="general">通用回答</option></select></div>
+    <div id="chat-picker" class="chat-picker" hidden>
+      <label class="field"><span>搜索会话词条</span><input id="chat-word-query" type="search" autocomplete="off"></label>
+      <button class="textbutton" type="button" id="chat-current-word">当前词</button>
+      <ul class="note-hits" id="chat-word-hits" aria-live="polite"></ul>
+    </div>
+    <div id="chat-body" class="chat-body" aria-label="对话记录" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-question">向 AI 提问</label><textarea id="chat-question" rows="2" required maxlength="3000" placeholder="输入你的问题…"></textarea><button type="submit" id="chat-send" class="send" aria-label="发送问题"><span data-icon="send"></span></button></form>
+    <div id="chat-note-area"></div>
+  </dialog>
+</body>
+</html>

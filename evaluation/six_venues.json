@@ -1,0 +1,274 @@
+{
+  "model": "deepseek-flash",
+  "clock": "2026-12-22T08:00:00+08:00",
+  "walking_speed_meters_per_minute": 75,
+  "totals": {
+    "model": "deepseek-flash",
+    "questions": 12,
+    "completed": 12,
+    "requests": 24,
+    "calls": 12,
+    "correct": 12,
+    "threads": 9
+  },
+  "protocol": "每道原题在原应用 /api/chat 路径提交一次，沿用实际工具、提示词和超时配置。相同 thread 延续上下文。所有题都计入任务完成率，成功须响应及卡片等可见结果符合目标。模拟预约以正确的待确认卡为准，不提交。工具准确率按实际请求逐次核对函数名和关键参数，等价表示可接受，额外无关调用计错。未调用不计调用次数但任务失败。非供餐时段正确拒绝算完成。",
+  "cases": [
+    {
+      "n": 1,
+      "thread": "two-halls",
+      "question": "明天 14:00 到 16:00，钱伟长馆四楼有多少空位？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "floor": 4,
+        "mode": "availability",
+        "venue": "qwc",
+        "window": {
+          "date": "2026-12-23",
+          "end": "16:00",
+          "start": "14:00"
+        }
+      },
+      "result": "四楼全时段可用 106 席，与座位占用记录一致。",
+      "completed": true
+    },
+    {
+      "n": 2,
+      "thread": "two-halls",
+      "question": "同一时段，图书楼 B 区还有多少空位？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "venue": "study",
+        "window": {
+          "date": "2026-12-23",
+          "end": "16:00",
+          "start": "14:00"
+        },
+        "zone": "B"
+      },
+      "result": "追问沿用 12 月 23 日 14:00–16:00，切换到图书楼 B 区，未带入四楼限制。",
+      "completed": true
+    },
+    {
+      "n": 3,
+      "thread": "liuyun",
+      "question": "明天 12:00 到留韵食堂，两人能同桌吗？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "people": 2,
+        "start_is_arrival": true,
+        "venue": "liuyun",
+        "window": {
+          "date": "2026-12-23",
+          "start": "12:00"
+        }
+      },
+      "result": "按 12:00 到店统计，可供两人同桌的有 13 桌。",
+      "completed": true
+    },
+    {
+      "n": 4,
+      "thread": "shuixiu",
+      "question": "明天 11:30 到水秀，四人能坐同一桌吗？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "people": 4,
+        "start_is_arrival": true,
+        "venue": "shuixiu",
+        "window": {
+          "date": "2026-12-23",
+          "start": "11:30"
+        }
+      },
+      "result": "按 11:30 到店统计，3 张桌子各有 4 个空位。",
+      "completed": true
+    },
+    {
+      "n": 5,
+      "thread": "yixin-seat",
+      "question": "明天 12:10，益新食堂 Y116 空着吗？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "seat_number": 116,
+        "start_is_arrival": true,
+        "venue": "yixin",
+        "window": {
+          "date": "2026-12-23",
+          "start": "12:10"
+        },
+        "zone": "Y"
+      },
+      "result": "12:10，益新 34 桌 Y116 可用。应用最终答复只报告状态，食堂不支持预约。",
+      "completed": true
+    },
+    {
+      "n": 6,
+      "thread": "shanming",
+      "question": "明天 14:00 山明食堂还有空位吗？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "venue": "shanming",
+        "window": {
+          "date": "2026-12-23",
+          "start": "14:00"
+        }
+      },
+      "result": "14:00 不在山明供餐时段。工具返回 closed，应用说明可选时段，符合题意。",
+      "completed": true
+    },
+    {
+      "n": 7,
+      "thread": "compare",
+      "question": "比较明天午餐时四家食堂的四人同桌情况。",
+      "expected_tool": "plan_itinerary",
+      "expected_arguments": {
+        "compare": true,
+        "stops": [
+          {
+            "date": "2026-12-23",
+            "people": 4,
+            "period": "noon",
+            "venue": "liuyun"
+          },
+          {
+            "date": "2026-12-23",
+            "people": 4,
+            "period": "noon",
+            "venue": "shuixiu"
+          },
+          {
+            "date": "2026-12-23",
+            "people": 4,
+            "period": "noon",
+            "venue": "yixin"
+          },
+          {
+            "date": "2026-12-23",
+            "people": 4,
+            "period": "noon",
+            "venue": "shanming"
+          }
+        ]
+      },
+      "result": "按 11:40 到店，留韵、水秀、益新、山明可供四人同桌的数量依次为 2、3、3、2 桌。比较模式不计算通勤。",
+      "completed": true
+    },
+    {
+      "n": 8,
+      "thread": "choose-best",
+      "question": "明天上午两馆任选，中午选顺路的食堂，帮我规划。",
+      "expected_tool": "plan_itinerary",
+      "expected_arguments": {
+        "stops": [
+          {
+            "date": "2026-12-23",
+            "period": "morning",
+            "venue": "library"
+          },
+          {
+            "date": "2026-12-23",
+            "period": "noon",
+            "venue": "dining"
+          }
+        ]
+      },
+      "result": "比较两馆与四家食堂的 8 种组合，选中钱伟长馆到留韵食堂，约 55 米。",
+      "completed": true
+    },
+    {
+      "n": 9,
+      "thread": "day-plan",
+      "question": "明天 9–12 点约钱伟长馆四楼，中午留韵吃饭，13–16 点约图书楼。",
+      "expected_tool": "plan_itinerary",
+      "expected_arguments": {
+        "stops": [
+          {
+            "book": true,
+            "floor": 4,
+            "venue": "qwc",
+            "window": {
+              "date": "2026-12-23",
+              "end": "12:00",
+              "start": "09:00"
+            }
+          },
+          {
+            "period": "noon",
+            "venue": "liuyun",
+            "window": {
+              "date": "2026-12-23"
+            }
+          },
+          {
+            "book": true,
+            "venue": "study",
+            "window": {
+              "date": "2026-12-23",
+              "end": "16:00",
+              "start": "13:00"
+            }
+          }
+        ]
+      },
+      "result": "两馆各生成一张待确认卡。留韵到图书楼需 11 分钟，比预留时间多 1 分钟，备选为水秀。",
+      "completed": true
+    },
+    {
+      "n": 10,
+      "thread": "day-plan",
+      "question": "午餐换成水秀，其他安排不变。",
+      "expected_tool": "plan_itinerary",
+      "expected_arguments": {
+        "stops": [
+          {
+            "index": 1,
+            "venue": "shuixiu"
+          }
+        ],
+        "update": true
+      },
+      "result": "仅替换午餐站，保留两馆时段、四楼限制和两张待确认卡。两段步行约 7 分钟和 6 分钟，均在各自的 10 分钟内。",
+      "completed": true
+    },
+    {
+      "n": 11,
+      "thread": "day-plan",
+      "question": "下午改坐 B 区，其他不变。",
+      "expected_tool": "plan_itinerary",
+      "expected_arguments": {
+        "stops": [
+          {
+            "index": 2,
+            "venue": "study",
+            "zone": "B"
+          }
+        ],
+        "update": true
+      },
+      "result": "模型调用 plan_itinerary 更新第三站的区域。保留钱伟长馆四楼、水秀午餐、两张待确认卡及原时段，下午 13:00–16:00 推荐图书楼 B022。",
+      "completed": true
+    },
+    {
+      "n": 12,
+      "thread": "overnight",
+      "question": "今晚 23:00 到明早 2:00，图书楼有多少空位？",
+      "expected_tool": "query_seats",
+      "expected_arguments": {
+        "mode": "availability",
+        "venue": "study",
+        "window": {
+          "date": "2026-12-22",
+          "end": "02:00",
+          "end_date": "2026-12-23",
+          "start": "23:00"
+        }
+      },
+      "result": "时间窗口从 12 月 22 日 23:00 跨至 23 日 02:00，全程空闲 236 席。",
+      "completed": true
+    }
+  ]
+}

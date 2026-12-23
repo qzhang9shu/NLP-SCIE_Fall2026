@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>上大校园座位助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233e4fc9'/%3E%3Cpath d='M16 10Q11 7 5 8V23Q11 22 16 25Q21 22 27 23V8Q21 7 16 10V25' stroke='white' stroke-width='2' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='floor-art.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='campus.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='saved-plans.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="上大校园座位助手首页"><span class="book-mark" aria-hidden="true"><i></i><i></i></span><strong>上大校园座位助手</strong></a>
+      <div class="mast-actions">
+        <button type="button" class="model-badge" id="model-badge" aria-label="模型设置" title="模型待配置"><i></i><span>模型设置</span></button>
+        <button type="button" class="button bookings-button" id="open-plans"><svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h10v14l-5-3-5 3Z"/></svg>我的行程</button>
+        <button type="button" class="button bookings-button" id="open-bookings"><span class="calendar-mark" aria-hidden="true"></span>我的预约 <span class="booking-count" id="booking-count" hidden></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <div class="meta-label"><i></i>上海大学 <span class="meta-slash">/</span> 宝山校区 · 模拟数据</div>
+        <h1 id="page-title">校园查座与行程规划</h1>
+      </div>
+      <button id="walk-speed" type="button" class="opening" aria-haspopup="dialog" title="设置步行速度" disabled>
+        <span class="clock-mark" aria-hidden="true"></span><span>步行速度</span><strong id="speed-value"></strong>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14l1-4L12 1l3 3-9 9zM10 3l3 3"/></svg>
+      </button>
+      <div id="venue-hours" class="opening" hidden><span class="clock-mark" aria-hidden="true"></span><span>模拟开放</span><strong id="hours"></strong></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <nav class="places" aria-label="切换地点">
+          <button data-venue="campus">校园路线</button><button data-venue="qwc">钱伟长馆</button><button title="上海大学图书馆 24 小时自习室" data-venue="study">图书楼 · 24h</button><button data-venue="liuyun">留韵食堂</button><button data-venue="shuixiu">水秀食堂</button>
+          <button data-venue="yixin">益新食堂</button><button data-venue="shanming">山明食堂</button>
+        </nav>
+        <div id="campus-view">
+          <div class="campus-canvas"><img src="/static/campus.jpg" alt="上海大学校园地图">
+            <svg id="route-lines" viewBox="0 0 1388 1080" aria-hidden="true"></svg>
+            <div id="campus-places"></div>
+          </div>
+          <div id="route-summary"></div>
+        </div>
+        <div id="inside" hidden>
+        <div class="panel-title map-title-row">
+          <div class="heading-with-icon"><span class="map-mark" aria-hidden="true"></span><h2 id="map-title">座位地图</h2></div>
+          <div class="floor-tabs" aria-label="切换楼层">
+            <button type="button" data-floor="4" aria-pressed="true"><b>4F</b><span>四楼</span><em hidden></em></button>
+            <button type="button" data-floor="5" aria-pressed="false"><b>5F</b><span>五楼</span><em hidden></em></button>
+          </div>
+        </div>
+        <form class="time-controls" id="time-form">
+          <label>日期<select id="day-select" aria-label="选择日期"></select></label>
+          <label><span id="start-label">开始</span><select id="start-select" aria-label="开始时间"></select></label>
+          <span class="time-dash" aria-hidden="true">–</span>
+          <label id="end-label">结束<select id="end-select" aria-label="结束时间"></select></label>
+          <label id="overnight" hidden><input type="checkbox" id="next-day">次日结束</label>
+          <button type="button" class="button quiet-button now-button" id="view-now" aria-pressed="false">查看此刻</button>
+        </form>
+
+        <div class="map-stage" id="map-stage">
+          <canvas id="floor-canvas" aria-label="楼层座位图，另可用右上角座号搜索选择座位"></canvas>
+          <div class="map-pins" id="map-pins" role="group" aria-label="候选座位，点击查看并预约"></div>
+          <div class="map-overlay-top">
+            <div class="floor-caption"><b id="floor-caption">4F</b><span id="floor-description">四楼平面图</span></div>
+            <form class="seat-search" id="seat-search">
+              <span class="search-mark" aria-hidden="true"></span>
+              <input aria-label="按座号查找" id="seat-search-input" type="search" placeholder="查座号" list="seat-options" autocomplete="off">
+              <datalist id="seat-options"></datalist>
+            </form>
+          </div>
+          <div class="zoom-controls" aria-label="地图缩放">
+            <button type="button" id="zoom-plus" aria-label="放大">+</button>
+            <button type="button" id="zoom-minus" aria-label="缩小">−</button>
+            <button type="button" id="zoom-reset" aria-label="重置视图" title="重置视图">⌖</button>
+          </div>
+          <div class="map-message" id="map-message" aria-live="polite" hidden></div>
+        </div>
+        <aside class="seat-popover" id="seat-popover" aria-label="座位详情" aria-live="polite" hidden></aside>
+        <div class="map-footer">
+          <div class="legend" aria-label="座位状态图例">
+            <span><i class="swatch free"></i>空闲 <b id="free-count">—</b></span>
+            <span><i class="swatch occupied"></i>占用 <b id="occupied-count">—</b></span>
+            <span><i class="swatch mine"></i>我的预约 <b id="mine-count">—</b></span>
+            <span><i class="swatch broken"></i>损坏 <b id="broken-count">—</b></span>
+            <span><i class="swatch recommended"></i>候选</span>
+          </div>
+          <button type="button" class="icon-button refresh-map" id="refresh-map" title="刷新座位状态" aria-label="刷新座位状态">↻</button>
+        </div>
+        <div class="facility-legend" aria-label="地图设施图例">
+          <span><i class="facility-dot passage"></i>过道</span>
+          <span><i class="facility-dot water"></i>茶水间</span>
+          <span id="quiet-legend"><i class="facility-dot quiet"></i>隔音椅区</span>
+          <span><i class="facility-dot toilet"></i>洗手间</span>
+          <span><i class="facility-dot elevator"></i>电梯</span>
+          <span id="reception-legend"><i class="facility-dot reception"></i>前台</span>
+          <span id="place-info"></span><time id="updated-at"></time>
+        </div>
+        </div>
+      </section>
+
+      <section class="panel assistant-panel" aria-labelledby="assistant-title">
+        <div class="panel-title chat-heading">
+          <div class="chat-avatar" aria-hidden="true"><span>✦</span></div>
+          <div class="chat-heading-text"><h2 id="assistant-title">选座助手</h2><p id="memory-status">可记住你的选座偏好</p></div>
+          <button type="button" class="button" id="view-preferences" title="编辑已存偏好" aria-label="编辑已存偏好">编辑偏好</button>
+          <button type="button" class="icon-button" id="new-chat" title="新对话" aria-label="新对话">＋</button>
+        </div>
+        <div class="chat-log" id="chat-log" role="log" aria-label="聊天记录" aria-live="polite" tabindex="0">
+          <div class="chat-history" id="chat-history">
+            <div class="welcome" id="welcome">
+              <div class="welcome-icon" aria-hidden="true">✦<span>✧</span></div>
+              <h3>今天想坐哪里？</h3>
+              <p>告诉我时间和你在意的条件。我会查询模拟空位，并把合适的座位标在图上。</p>
+              <div class="prompt-list" id="prompt-list">
+                <button type="button" data-prompt="明天上午预约钱伟长图书馆四楼的座位，中午去留韵食堂吃饭，下午去上海大学图书馆学习。"><span>↗</span>安排明天的学习与午餐</button>
+                <button type="button" data-prompt="明天上午两座图书馆都可以，中午选个顺路的食堂，帮我比较路线并推荐座位。"><span>⌖</span>比较路线，选顺路的食堂</button>
+                <button type="button" data-prompt="明天下午 13:00–16:00 去图书楼24小时自习室，推荐 B 区靠近2号门的座位。"><span>◎</span>自习室 B 区，靠近 2 号门</button>
+                <button type="button" data-prompt="比较明天中午益新食堂和山明食堂，四个人能坐同一桌吗？"><span>⊞</span>比较益新、山明的四人桌</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="compose-area">
+          <div class="service-note" id="service-note" hidden>配置模型后即可用对话查座。<button type="button" id="configure-model">配置模型</button></div>
+          <form id="chat-form" class="chat-form">
+            <label class="sr-only" for="chat-input">输入座位问题</label>
+            <textarea id="chat-input" rows="2" maxlength="1200" placeholder="问问空位，或说说你的选座偏好…"></textarea>
+            <button id="send-chat" type="submit" class="send-button" aria-label="发送" title="发送">↑</button>
+          </form>
+          <p>预约和座位状态均为模拟数据</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button" id="modal-close" type="button" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+  <template id="model-settings-template">
+    <form class="model-form" id="model-form" autocomplete="off">
+      <p class="settings-intro">使用支持工具调用的 OpenAI 兼容模型。</p>
+      <fieldset>
+        <label for="provider-url">服务地址</label>
+        <input id="provider-url" name="base_url" type="url" required maxlength="500" placeholder="https://api.openai.com/v1" spellcheck="false">
+        <label for="provider-model">模型名</label>
+        <input id="provider-model" name="model" type="text" required maxlength="160" placeholder="服务商提供的模型标识" spellcheck="false">
+        <label for="provider-key">API 密钥</label>
+        <input id="provider-key" name="api_key" type="password" maxlength="1024" autocomplete="new-password" aria-describedby="provider-key-note">
+        <p id="provider-key-note"></p>
+      </fieldset>
+      <p class="settings-result" id="settings-result" role="status" hidden></p>
+      <div class="settings-actions">
+        <button class="button" type="button" id="test-model">测试连接</button>
+        <button class="button primary" type="submit" id="save-model">保存设置</button>
+      </div>
+    </form>
+  </template>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

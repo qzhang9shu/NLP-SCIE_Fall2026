@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sample-eng1-reading",
+    "year": 2026,
+    "scope": "eng1",
+    "section": "sample",
+    "label": "原创演示 · 英语一",
+    "material": "A campus library extended its evening hours during exams. It also kept one room quiet so students could concentrate without interruption.",
+    "shared": [],
+    "items": [
+      {
+        "number": "1",
+        "type": "choice",
+        "prompt": "Why did the library keep one room quiet?",
+        "options": [
+          {"id": "A", "label": "To help students concentrate."},
+          {"id": "B", "label": "To reduce the number of books."},
+          {"id": "C", "label": "To shorten its evening hours."},
+          {"id": "D", "label": "To prepare the room for a concert."}
+        ],
+        "correct": "A"
+      },
+      {
+        "number": "2",
+        "type": "translation",
+        "prompt": "A campus library extended its evening hours during exams.",
+        "options": [],
+        "reference": "一所校园图书馆在考试期间延长了晚间开放时间。"
+      }
+    ]
+  },
+  {
+    "id": "sample-eng2-translation",
+    "year": 2026,
+    "scope": "eng2",
+    "section": "sample",
+    "label": "原创演示 · 英语二",
+    "material": "A short review at the end of each day can help learners remember new words. Writing a sentence with each difficult word makes the review more useful.",
+    "shared": [],
+    "items": [
+      {
+        "number": "1",
+        "type": "translation",
+        "prompt": "将上方全文译成中文",
+        "options": [],
+        "reference": "每天结束时做一次简短的复习，有助于学习者记住新词。用每个难词造一个句子，能让复习更有效。"
+      }
+    ]
+  }
+]

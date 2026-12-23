@@ -1,0 +1,815 @@
+{
+  "adapt": {
+    "examples": [
+      {
+        "en": "Desert plants adapt to long periods without rain.",
+        "zh": "沙漠植物能适应长期无雨的环境。",
+        "source": "项目自编",
+        "sense": "适应"
+      },
+      {
+        "en": "They will adapt the novel for a radio series.",
+        "zh": "他们将把这部小说改编成广播剧。",
+        "sense": "改编",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "adopt 是采纳办法或收养孩子。adapt to a change 表示适应变化。"
+    ],
+    "collocations": [
+      "adapt to 适应",
+      "adapt a novel for the screen 将小说改编成电影"
+    ],
+    "derivatives": [
+      "adaptation n. 适应",
+      "改编本"
+    ],
+    "rare_senses": [
+      "改编"
+    ]
+  },
+  "adopt": {
+    "examples": [
+      {
+        "en": "The school will adopt a new method for teaching reading.",
+        "zh": "学校将采用一种新的阅读教学方法。",
+        "source": "项目自编",
+        "sense": "采纳"
+      }
+    ],
+    "confusables": [
+      "adapt 是适应或改编。adopt a method 表示采纳一种方法。"
+    ],
+    "collocations": [
+      "adopt a policy 采纳政策",
+      "adopt a child 收养孩子"
+    ],
+    "derivatives": [
+      "adoption n. 采纳",
+      "收养"
+    ]
+  },
+  "affect": {
+    "examples": [
+      {
+        "en": "The depth of the water can affect the accuracy of the sensor.",
+        "zh": "水深会影响传感器的精度。",
+        "source": "项目自编",
+        "sense": "影响"
+      }
+    ],
+    "confusables": [
+      "effect 常作名词，表示结果或影响；affect 在此作动词。"
+    ],
+    "collocations": [
+      "affect performance 影响表现",
+      "be affected by 受……影响"
+    ],
+    "derivatives": [
+      "affected adj. 受影响的",
+      "做作的"
+    ]
+  },
+  "effect": {
+    "examples": [
+      {
+        "en": "The team measured the effect of shade on soil temperature.",
+        "zh": "团队测量了遮阴对土温的影响。",
+        "source": "项目自编",
+        "sense": "影响；效果"
+      },
+      {
+        "en": "The board hopes to effect a change in the admissions policy.",
+        "zh": "董事会希望促成招生政策的改变。",
+        "sense": "实现；使发生",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "affect 通常作动词，effect 在 have an effect on 中作名词。"
+    ],
+    "collocations": [
+      "have an effect on 对……有影响",
+      "take effect 生效"
+    ],
+    "derivatives": [
+      "effective adj. 有效的"
+    ],
+    "rare_senses": [
+      "实现；使发生"
+    ]
+  },
+  "complement": {
+    "examples": [
+      {
+        "en": "The maps complement the written directions.",
+        "zh": "这些地图补充了书面路线说明。",
+        "source": "项目自编",
+        "sense": "补充；使相得益彰"
+      }
+    ],
+    "confusables": [
+      "compliment 表示赞美。complement 指两样东西搭配后更完整。"
+    ],
+    "collocations": [
+      "complement each other 相互补充"
+    ],
+    "derivatives": [
+      "complementary adj. 互补的"
+    ]
+  },
+  "compliment": {
+    "examples": [
+      {
+        "en": "Her compliment about the drawing made the child smile.",
+        "zh": "她对这幅画的赞美让孩子笑了。",
+        "source": "项目自编",
+        "sense": "赞美的话"
+      }
+    ],
+    "confusables": [
+      "complement 是补充。pay someone a compliment 是夸奖某人。"
+    ],
+    "collocations": [
+      "pay someone a compliment 夸奖某人"
+    ],
+    "derivatives": [
+      "complimentary adj. 表示赞美的",
+      "免费赠送的"
+    ]
+  },
+  "principal": {
+    "examples": [
+      {
+        "en": "The principal reason for the delay was heavy snow.",
+        "zh": "延误的主要原因是大雪。",
+        "source": "项目自编",
+        "sense": "主要的"
+      },
+      {
+        "en": "The first payment covers interest and only a small part of the principal.",
+        "zh": "首笔还款包括利息和一小部分本金。",
+        "sense": "本金",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "principle 表示原则。principal 可修饰 reason，也可指校长。"
+    ],
+    "collocations": [
+      "principal reason 主要原因",
+      "school principal 校长"
+    ],
+    "derivatives": [
+      "principally adv. 主要地"
+    ],
+    "rare_senses": [
+      "本金"
+    ]
+  },
+  "principle": {
+    "examples": [
+      {
+        "en": "Every participant agreed on the principle of informed consent.",
+        "zh": "每位参与者都同意知情同意这一原则。",
+        "source": "项目自编",
+        "sense": "原则"
+      }
+    ],
+    "confusables": [
+      "principal 可指主要的、校长或本金。principle 是准则。"
+    ],
+    "collocations": [
+      "in principle 原则上",
+      "guiding principle 指导原则"
+    ],
+    "derivatives": [
+      "principled adj. 有原则的"
+    ]
+  },
+  "economic": {
+    "examples": [
+      {
+        "en": "The report compares economic growth in three regions.",
+        "zh": "这份报告比较了三个地区的经济增长。",
+        "source": "项目自编",
+        "sense": "经济的"
+      }
+    ],
+    "confusables": [
+      "economical 强调节省资源或金钱，economic 常用于经济活动本身。"
+    ],
+    "collocations": [
+      "economic growth 经济增长",
+      "economic policy 经济政策"
+    ],
+    "derivatives": [
+      "economically adv. 在经济上"
+    ]
+  },
+  "economical": {
+    "examples": [
+      {
+        "en": "For a household of two, a smaller heater is more economical.",
+        "zh": "对两口之家来说，较小的加热器更省钱。",
+        "source": "项目自编",
+        "sense": "节约的"
+      }
+    ],
+    "confusables": [
+      "economic 表示与经济有关。economical 指费用低、节省。"
+    ],
+    "collocations": [
+      "economical use of fuel 节省燃料的使用方式"
+    ],
+    "derivatives": [
+      "economically adv. 节约地"
+    ],
+    "roots": "economic ＋ -al，比较 economic 与 economical 的实际用法。"
+  },
+  "historic": {
+    "examples": [
+      {
+        "en": "The two leaders signed a historic agreement on water sharing.",
+        "zh": "两位领导人签署了一项具有历史意义的水资源共享协议。",
+        "source": "项目自编",
+        "sense": "具有历史意义的"
+      }
+    ],
+    "confusables": [
+      "historical 泛指与历史有关。historic 强调事件值得载入史册。"
+    ],
+    "collocations": [
+      "historic agreement 具有历史意义的协议"
+    ],
+    "derivatives": [
+      "historically adv. 从历史角度看"
+    ]
+  },
+  "historical": {
+    "examples": [
+      {
+        "en": "The novelist checked historical records before describing the market.",
+        "zh": "小说家描写这座市场前查阅了历史记录。",
+        "source": "项目自编",
+        "sense": "历史的"
+      }
+    ],
+    "confusables": [
+      "historic 强调历史意义。historical records 只是历史资料。"
+    ],
+    "collocations": [
+      "historical records 历史记录",
+      "historical context 历史背景"
+    ],
+    "derivatives": [
+      "historically adv. 在历史上"
+    ],
+    "roots": "historic ＋ -al，强调与历史有关。"
+  },
+  "sensible": {
+    "examples": [
+      {
+        "en": "Taking a map was a sensible precaution in the mountains.",
+        "zh": "进山带地图是明智的预防措施。",
+        "source": "项目自编",
+        "sense": "明智的"
+      }
+    ],
+    "confusables": [
+      "sensitive 指敏感的。sensible 强调判断合理。"
+    ],
+    "collocations": [
+      "a sensible decision 明智的决定"
+    ],
+    "derivatives": [
+      "sensibly adv. 明智地"
+    ],
+    "roots": "sense（感觉、判断力）＋ -ible（形容词后缀），去掉词尾 e。"
+  },
+  "sensitive": {
+    "examples": [
+      {
+        "en": "The instrument is sensitive to slight changes in pressure.",
+        "zh": "这台仪器对微小的压力变化很敏感。",
+        "source": "项目自编",
+        "sense": "敏感的"
+      }
+    ],
+    "confusables": [
+      "sensible 是明智的。sensitive to 描述容易受到某事影响。"
+    ],
+    "collocations": [
+      "sensitive to light 对光敏感",
+      "sensitive information 敏感信息"
+    ],
+    "derivatives": [
+      "sensitivity n. 敏感性"
+    ],
+    "roots": "sens-（感知）＋ -itive（形容词成分）。"
+  },
+  "stationary": {
+    "examples": [
+      {
+        "en": "The camera remained stationary while the train passed.",
+        "zh": "列车经过时，相机保持不动。",
+        "source": "项目自编",
+        "sense": "静止的"
+      }
+    ],
+    "confusables": [
+      "stationery 是文具的统称。stationary 描述位置没有变化。"
+    ],
+    "collocations": [
+      "remain stationary 保持静止"
+    ],
+    "derivatives": []
+  },
+  "stationery": {
+    "examples": [
+      {
+        "en": "The office orders its stationery from a local shop.",
+        "zh": "办公室从一家本地商店订购文具。",
+        "source": "项目自编",
+        "sense": "文具"
+      }
+    ],
+    "confusables": [
+      "stationary 意为静止的，结尾是 -ary。stationery 意为文具。"
+    ],
+    "collocations": [
+      "office stationery 办公文具",
+      "stationery shop 文具店"
+    ],
+    "derivatives": []
+  },
+  "access": {
+    "examples": [
+      {
+        "en": "Residents have access to the reading room after work.",
+        "zh": "居民下班后可以使用阅览室。",
+        "source": "项目自编",
+        "sense": "使用权；进入的机会"
+      }
+    ],
+    "confusables": [
+      "assess 是评估。access 常与 to 连用，指进入或使用的机会。"
+    ],
+    "collocations": [
+      "have access to 可以使用",
+      "gain access to 获准进入"
+    ],
+    "derivatives": [
+      "accessible adj. 可进入的",
+      "易理解的"
+    ]
+  },
+  "assess": {
+    "examples": [
+      {
+        "en": "The committee will assess the cost of repairing the bridge.",
+        "zh": "委员会将评估修桥的费用。",
+        "source": "项目自编",
+        "sense": "评估"
+      }
+    ],
+    "confusables": [
+      "access 指进入或使用；assess 强调估计价值、数量或影响。"
+    ],
+    "collocations": [
+      "assess the risk 评估风险"
+    ],
+    "derivatives": [
+      "assessment n. 评估"
+    ]
+  },
+  "ensure": {
+    "examples": [
+      {
+        "en": "A second reading helps ensure that no item is missed.",
+        "zh": "再读一遍有助于确保没有漏项。",
+        "source": "项目自编",
+        "sense": "确保"
+      }
+    ],
+    "confusables": [
+      "insure 常用于保险；assure 常接人，表示向某人保证。"
+    ],
+    "collocations": [
+      "ensure safety 确保安全"
+    ],
+    "derivatives": []
+  },
+  "insure": {
+    "examples": [
+      {
+        "en": "Owners can insure the equipment against theft.",
+        "zh": "所有者可以为设备投保盗窃险。",
+        "source": "项目自编",
+        "sense": "给……投保"
+      }
+    ],
+    "confusables": [
+      "ensure 是确保。insure against theft 表示投保盗窃险。"
+    ],
+    "collocations": [
+      "insure against loss 投保损失险"
+    ],
+    "derivatives": [
+      "insurance n. 保险",
+      "insurer n. 保险人"
+    ]
+  },
+  "assure": {
+    "examples": [
+      {
+        "en": "The guide tried to assure us that the path was safe.",
+        "zh": "向导试图向我们保证这条路安全。",
+        "source": "项目自编",
+        "sense": "向……保证"
+      }
+    ],
+    "confusables": [
+      "ensure 表示确保结果；assure 常接人作宾语。"
+    ],
+    "collocations": [
+      "assure someone of something 向某人保证某事"
+    ],
+    "derivatives": [
+      "assurance n. 保证"
+    ]
+  },
+  "address": {
+    "examples": [
+      {
+        "en": "Write your return address on the back of the envelope.",
+        "zh": "请在信封背面填写回信地址。",
+        "source": "项目自编",
+        "sense": "地址"
+      },
+      {
+        "en": "The plan will address a shortage of school buses.",
+        "zh": "这项计划将着手解决校车不足的问题。",
+        "sense": "处理；设法解决",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "address a problem 是着手解决问题；名词 address 才常表示地址。"
+    ],
+    "collocations": [
+      "postal address 邮寄地址",
+      "address a problem 处理问题"
+    ],
+    "derivatives": [
+      "addressee n. 收信人"
+    ],
+    "rare_senses": [
+      "处理；设法解决"
+    ]
+  },
+  "issue": {
+    "examples": [
+      {
+        "en": "The meeting focused on the issue of food waste.",
+        "zh": "会议重点讨论了食物浪费问题。",
+        "source": "项目自编",
+        "sense": "议题"
+      },
+      {
+        "en": "The library will issue a new card to each reader.",
+        "zh": "图书馆将给每位读者发放一张新卡。",
+        "sense": "发给；发布",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "issue 可表示有待讨论的问题；issue a notice 中是动词“发布”。"
+    ],
+    "collocations": [
+      "raise an issue 提出议题",
+      "issue a notice 发布通知"
+    ],
+    "derivatives": [
+      "issuer n. 发行者"
+    ],
+    "rare_senses": [
+      "发给；发布"
+    ]
+  },
+  "fine": {
+    "examples": [
+      {
+        "en": "The shop paid a fine for blocking the fire exit.",
+        "zh": "这家商店因堵塞消防出口缴纳了罚款。",
+        "source": "项目自编",
+        "sense": "罚款"
+      },
+      {
+        "en": "The essay draws a fine distinction between habit and custom.",
+        "zh": "这篇文章区分了习惯与习俗之间的细微差异。",
+        "sense": "细微的",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "fine 作名词可指罚款；a fine distinction 中作形容词，表示细微的。"
+    ],
+    "collocations": [
+      "pay a fine 缴纳罚款",
+      "a fine distinction 细微区别"
+    ],
+    "derivatives": [
+      "finely adv. 精细地"
+    ],
+    "rare_senses": [
+      "细微的"
+    ]
+  },
+  "subject": {
+    "examples": [
+      {
+        "en": "The subject of the lecture was urban farming.",
+        "zh": "讲座的主题是城市农业。",
+        "source": "项目自编",
+        "sense": "科目；主题"
+      },
+      {
+        "en": "The timetable is subject to change during the holiday.",
+        "zh": "假期里的时间表可能会变动。",
+        "sense": "受……支配的",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "be subject to 强调受到规定或变化的影响。对象或学科是名词 subject 的用法。"
+    ],
+    "collocations": [
+      "subject to change 可能改变",
+      "research subject 研究对象"
+    ],
+    "derivatives": [
+      "subjective adj. 主观的"
+    ],
+    "rare_senses": [
+      "受……支配的"
+    ]
+  },
+  "charge": {
+    "examples": [
+      {
+        "en": "Some museums charge a fee for special exhibitions.",
+        "zh": "有些博物馆对特别展览收费。",
+        "source": "项目自编",
+        "sense": "收费"
+      },
+      {
+        "en": "The prosecutor decided to charge the suspect with theft.",
+        "zh": "检察官决定以盗窃罪起诉嫌疑人。",
+        "sense": "指控",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "charge 可表示指控，也可表示收费。charge someone with theft 中 with 引出罪名。"
+    ],
+    "collocations": [
+      "charge a fee 收费",
+      "in charge of 负责"
+    ],
+    "derivatives": [
+      "chargeable adj. 应收费的"
+    ],
+    "rare_senses": [
+      "指控"
+    ]
+  },
+  "novel": {
+    "examples": [
+      {
+        "en": "The novel follows a family through three generations.",
+        "zh": "这部小说讲述了一个家庭三代人的故事。",
+        "source": "项目自编",
+        "sense": "小说"
+      },
+      {
+        "en": "The engineers devised a novel way to recycle hot water.",
+        "zh": "工程师设计了一种回收热水的新方法。",
+        "sense": "新颖的",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "novel 作形容词修饰 approach 时指新颖的；作名词指长篇小说。"
+    ],
+    "collocations": [
+      "a novel approach 新颖的方法",
+      "historical novel 历史小说"
+    ],
+    "derivatives": [
+      "novelist n. 小说家"
+    ],
+    "rare_senses": [
+      "新颖的"
+    ]
+  },
+  "minute": {
+    "examples": [
+      {
+        "en": "It takes a minute to reset the sensor.",
+        "zh": "重置传感器需要一分钟。",
+        "source": "项目自编",
+        "sense": "分钟"
+      },
+      {
+        "en": "A minute crack allowed air to enter the chamber.",
+        "zh": "一条极小的裂缝使空气进入了腔室。",
+        "sense": "极小的",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "minute 表示“分钟”与表示“微小的”时读音不同，结合词性和语境判断。"
+    ],
+    "collocations": [
+      "a minute detail 极小的细节",
+      "wait a minute 等一下"
+    ],
+    "derivatives": [
+      "minutely adv. 细致地"
+    ],
+    "rare_senses": [
+      "极小的"
+    ]
+  },
+  "decline": {
+    "examples": [
+      {
+        "en": "Sales tend to decline once the holiday ends.",
+        "zh": "假期结束后，销售额往往会下降。",
+        "source": "项目自编",
+        "sense": "下降"
+      },
+      {
+        "en": "I had to decline the invitation because of an exam.",
+        "zh": "因为要考试，我只好婉拒邀请。",
+        "sense": "婉拒",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "decline an invitation 中跟宾语时常指婉拒；sales decline 指销售额下降。"
+    ],
+    "collocations": [
+      "decline an invitation 婉拒邀请",
+      "in decline 正在衰退"
+    ],
+    "derivatives": [
+      "declining adj. 正在下降的"
+    ],
+    "rare_senses": [
+      "婉拒"
+    ]
+  },
+  "account": {
+    "examples": [
+      {
+        "en": "She opened an account at the local bank.",
+        "zh": "她在当地银行开了一个账户。",
+        "source": "项目自编",
+        "sense": "账户"
+      },
+      {
+        "en": "Changes in rainfall may account for the lower yield.",
+        "zh": "降雨量的变化可能解释产量降低的原因。",
+        "sense": "解释；说明原因",
+        "source": "项目自编"
+      }
+    ],
+    "confusables": [
+      "account for 有解释或占比两种用法。account 作名词也可指描述。"
+    ],
+    "collocations": [
+      "account for 解释",
+      "占",
+      "take into account 考虑到"
+    ],
+    "derivatives": [
+      "accountant n. 会计师"
+    ],
+    "rare_senses": [
+      "解释；说明原因"
+    ]
+  },
+  "May": {
+    "examples": [
+      {
+        "en": "In May the hillside is covered with wild flowers.",
+        "zh": "五月的山坡上开满了野花。",
+        "source": "项目自编",
+        "sense": "五月"
+      }
+    ],
+    "confusables": [
+      "May 首字母大写指五月；may 小写通常是表示可能或许可的情态动词。"
+    ],
+    "collocations": [
+      "in May 在五月",
+      "early May 五月初"
+    ],
+    "derivatives": []
+  },
+  "may": {
+    "examples": [
+      {
+        "en": "The forecast may change before the weekend.",
+        "zh": "周末之前天气预报可能会变。",
+        "source": "项目自编",
+        "sense": "可能"
+      }
+    ],
+    "confusables": [
+      "May 以大写字母开头常指五月；情态动词 may 后接动词原形。"
+    ],
+    "collocations": [
+      "may well 很可能",
+      "may I … 我可以……吗"
+    ],
+    "derivatives": []
+  },
+  "March": {
+    "examples": [
+      {
+        "en": "The course begins in March and ends in June.",
+        "zh": "课程三月开始，六月结束。",
+        "source": "项目自编",
+        "sense": "三月"
+      }
+    ],
+    "confusables": [
+      "March 大写指三月；march 小写可表示行进或游行。"
+    ],
+    "collocations": [
+      "in March 在三月",
+      "late March 三月下旬"
+    ],
+    "derivatives": []
+  },
+  "march": {
+    "examples": [
+      {
+        "en": "The musicians march down the street in pairs.",
+        "zh": "乐手们两人一排行进在街上。",
+        "source": "项目自编",
+        "sense": "行进"
+      }
+    ],
+    "confusables": [
+      "March 是三月；a march 也可以指一次游行。"
+    ],
+    "collocations": [
+      "march on 继续前行",
+      "a protest march 抗议游行"
+    ],
+    "derivatives": [
+      "marcher n. 行进者"
+    ]
+  },
+  "adaptation": {
+    "roots": "adapt（适应、改编）＋ -ation（名词后缀）。"
+  },
+  "adoption": {
+    "roots": "adopt（采纳、收养）＋ -ion（名词后缀）。"
+  },
+  "assessment": {
+    "roots": "assess（评估）＋ -ment（构成名词）。"
+  },
+  "accessible": {
+    "roots": "access（进入、获取）＋ -ible（可……的）。"
+  },
+  "novelist": {
+    "roots": "novel（小说）＋ -ist（从事某种活动的人）。"
+  },
+  "complimentary": {
+    "roots": "compliment（赞美）＋ -ary（形容词后缀）。"
+  },
+  "complementary": {
+    "roots": "complement（补充）＋ -ary（形容词后缀）。"
+  },
+  "effective": {
+    "roots": "effect（效果）＋ -ive（形容词后缀）。"
+  },
+  "sensitivity": {
+    "roots": "sensitive（敏感的）派生的名词，结尾变为 -ivity。"
+  },
+  "assurance": {
+    "roots": "assure（保证）＋ -ance（名词后缀），去掉词尾 e。"
+  },
+  "insurance": {
+    "roots": "insure（投保）＋ -ance（名词后缀），去掉词尾 e。"
+  },
+  "accountant": {
+    "roots": "account（账目）＋ -ant（表示人的名词后缀）。"
+  }
+}

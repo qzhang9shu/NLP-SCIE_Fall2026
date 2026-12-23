@@ -1,0 +1,13 @@
+.env
+.model-settings.json
+.venv/
+__pycache__/
+python.local.txt
+data/memory.sqlite3*
+data/weekly_exams.local.json
+data/exam_examples.local.json
+data/lookup.local.sqlite3
+data/lookup.local.building.sqlite3
+/考研英语一真题2000-2026/
+/考研英语二真题2010-2026/
+
