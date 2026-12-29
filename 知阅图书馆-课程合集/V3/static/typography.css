@@ -1,0 +1,51 @@
+:root {
+  --hei: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --kai: 'KaiTi', 'STKaiti', 'Kaiti SC', 'FangSong', var(--hei);
+}
+html body { font-family: var(--hei); }
+body :is(h1,h2,h3,h4,strong,b,.brand,nav button,.primary,.tag,#mine,#floors button,.controls button,.actions button) {
+  font-family: var(--hei);
+  font-weight: 700;
+}
+body :is(h1,h2,h3,.brand,header b,.bar b) { letter-spacing:.035em; }
+body header > span, body .welcome p, body .tag.speech:not(.mine), body #caption,
+body #feed .msg:not(.me), body #feed .bot, body .book strong, body #body .item strong {
+  font-family: var(--kai);
+  font-size: 18px;
+  line-height: 1.65;
+}
+body header > span { font-size: 22px; font-weight: 700; }
+body #caption,body .tag.speech:not(.mine) { font-size: 15px; }
+body #feed .msg button, body #feed .bot button { font-family:var(--hei); font-size:13px; font-weight:600; }
+body #summary,body #live { font-family:var(--hei); font-weight:600; font-variant-numeric:tabular-nums; }
+body #feed .msg:not(.me), body #feed .bot {
+  font-size:var(--reading-size,18px);
+  line-height:1.72;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+body #feed .counts {font:600 .83em/1.7 var(--hei);color:#175d4a;font-variant-numeric:tabular-nums;white-space:nowrap}
+body #feed .msg.me {font:500 15px/1.65 var(--hei)}
+body #feed details {font:13px/1.7 var(--hei)}
+body #feed .msg button {white-space:normal;text-align:left}
+body #reading {font:700 16px var(--hei);padding:6px;flex-shrink:0}
+body #reading[aria-pressed=true] {background:#e5efe6;color:#155d49}
+body #stage .tag:not(.speech) {line-height:1.45;font-variant-numeric:tabular-nums}
+body #stage .gate {padding:1px 4px;font-size:11px}
+body #stage .gate:nth-last-child(2) {margin-left:-6px}
+body #stage .gate:last-child {margin-left:6px}
+@media(max-width:760px){
+  :root {--reading-size:17px}
+  body .welcome p {font-size:17px}
+  body .tag.speech:not(.mine),body #caption {font-size:13px}
+  body #stage .tag:not(.speech){padding:2px 4px;letter-spacing:0}
+  body #stage .gate {font-size:10px}
+  body #feed {padding:10px 12px}
+  body #feed .msg{padding:9px 12px}
+  body .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  body .controls button,body .controls select{padding:5px 1px;font-size:12px}
+  body #live{font-size:11px}
+  body aside {height:clamp(470px,68dvh,640px)}
+}
+body.large-type {--reading-size:21px}
+body.large-type #feed .msg.me {font-size:17px}

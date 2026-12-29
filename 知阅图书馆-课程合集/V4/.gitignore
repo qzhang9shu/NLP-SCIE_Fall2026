@@ -1,0 +1,7 @@
+.env
+.web-profiles.*
+.venv/
+__pycache__/
+.tmp/
+.session-key
+*.sqlite3*
