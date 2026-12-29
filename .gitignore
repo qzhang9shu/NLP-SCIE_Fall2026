@@ -2,6 +2,16 @@
 venv/
 __pycache__/
 .ipynb_checkpoints/
-.env
 *.pyc
 .DS_Store
+# 敏感信息
+.env
+*.key
+secrets.json
+config_private.py
+# 大数据集 / 模型权重
+data/raw/
+*.bin
+*.pt
+*.h5
+__pycache__/

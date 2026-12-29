@@ -1,0 +1,4 @@
+.env
+.web-profiles.*
+.venv/
+__pycache__/
